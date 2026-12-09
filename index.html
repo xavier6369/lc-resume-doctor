@@ -148,12 +148,22 @@ h3.gh{display:flex;align-items:center;gap:8px;margin:26px 0 4px;font-size:20px}#
 <label class="f" for="aimodel">模型名稱（可修改，需支援看圖才能用影像辨識）</label><input type="text" id="aimodel" autocomplete="off" spellcheck="false">
 <label class="rem"><input type="checkbox" id="aikeep"> 這次瀏覽期間記住金鑰（關閉分頁就清除）</label>
 <div class="mut" id="aihelp"></div>
-<details class="gk"><summary>第一次用？怎麼申請免費的 Gemini 金鑰（約 2 分鐘）</summary><ol>
-<li>用你自己的 Google 帳號登入，打開 <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">aistudio.google.com/apikey</a>。</li>
-<li>按「Create API key（建立 API 金鑰）」，複製產生的一長串金鑰。</li>
-<li>回到本頁，供應商選「Google Gemini」，把金鑰貼進上面的欄位。</li>
-<li>上傳履歷、選職務，按「開始健診」。</li></ol>
-<p class="mut">提醒：免費額度有每分鐘與每天的次數限制，用完會自動改用本機規則分析。免費方案的資料可能被 Google 用來改進產品，所以請先刪除履歷中的電話與住址。學校或公司提供的 Google 帳號可能被管理員限制，無法申請時請改用個人帳號。金鑰不要分享給別人。</p></details></div>
+<details class="gk" id="gkg" open><summary>📖 還沒有金鑰？Gemini 免費金鑰申請教學（約 2 分鐘，建議學員用這個）</summary><ol>
+<li><b>準備：</b>一個個人的 Google 帳號（Gmail 即可）。學校或公司帳號常被管理員擋住，請改用個人帳號。</li>
+<li><b>開啟申請頁：</b>點 <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">aistudio.google.com/apikey</a>，用上面的帳號登入；第一次會要你同意服務條款，勾選後按繼續。</li>
+<li><b>建立金鑰：</b>按藍色按鈕「Create API key（建立 API 金鑰）」。若跳出選專案的視窗，選「Create API key in new project（在新專案中建立）」。</li>
+<li><b>複製金鑰：</b>畫面會出現一長串以 <code>AIza</code> 開頭的文字，按旁邊的複製圖示，或整串選取後複製。</li>
+<li><b>貼回本頁：</b>上方「供應商」選 <b>Google Gemini</b>，把金鑰貼到「API 金鑰」欄位，模型名稱保持預設即可。</li>
+<li><b>開始使用：</b>上傳履歷、選職務，按「開始健診」。</li></ol>
+<p class="mut">注意：免費額度有每分鐘與每天的次數限制，用完會自動改用本機規則分析。免費方案的資料可能被 Google 用來改進產品，請先刪除履歷中的電話與住址。金鑰等於你的密碼，不要分享、不要貼在公用電腦。申請頁面的按鈕文字可能因 Google 改版略有不同。</p></details>
+<details class="gk" id="gko"><summary>📖 OpenAI 金鑰申請教學（需先儲值付費，約 5 分鐘）</summary><ol>
+<li><b>先了解：</b>OpenAI 的 API 沒有免費額度，要先儲值才能用（通常最低 5 美元，約新台幣 160 元），用多少扣多少。<b>ChatGPT 的 Plus 訂閱不能拿來當 API 額度</b>，兩者是分開計費的。</li>
+<li><b>註冊或登入：</b>打開 <a href="https://platform.openai.com/" target="_blank" rel="noopener noreferrer">platform.openai.com</a>（注意是 platform 開頭的開發者網站，不是 chatgpt.com），用你的 OpenAI 帳號登入。</li>
+<li><b>儲值：</b>右上角齒輪進入「Settings（設定）」→「Billing（帳務）」，新增信用卡並儲值，建議先儲值最低金額，並可以關掉自動儲值。</li>
+<li><b>建立金鑰：</b>到 <a href="https://platform.openai.com/api-keys" target="_blank" rel="noopener noreferrer">platform.openai.com/api-keys</a>，按「Create new secret key（建立新的密鑰）」，名稱隨意（例如「履歷健診」）。</li>
+<li><b>立刻複製：</b>金鑰是以 <code>sk-</code> 開頭的長字串，<b>只會顯示這一次</b>，關掉視窗就看不到了，請馬上複製。</li>
+<li><b>貼回本頁：</b>上方「供應商」選 <b>OpenAI（GPT）</b>，貼上金鑰，模型名稱保持預設 <code>gpt-4o-mini</code>（可看圖，費用低，一份履歷約幾分錢台幣）。</li></ol>
+<p class="mut">注意：如果出現「額度或頻率已達上限」，多半是還沒儲值或餘額用完。新帳號有時要等幾分鐘儲值才生效。金鑰不要分享，不要貼在公用電腦。資料會送到 OpenAI，請先刪除履歷中的電話與住址。</p></details></div>
 <div class="note">AI 模式會把履歷文字或 PDF 頁面影像直接傳送給你選的 AI 供應商（Google 或 OpenAI），本頁不儲存任何資料，也不經過我們的伺服器；本機規則模式不傳送任何資料。身分證字號會先遮蔽，建議送出前自行刪除電話、住址等個資。金鑰請用自己的，不要貼在公用電腦。</div>
 <button id="go">開始健診 🩺</button> <span class="mut" id="st" role="status"></span></div>
 <div id="out"></div></section>
@@ -227,9 +237,9 @@ if(f.size>10*1048576){fs("檔案超過 10MB。");return}
 FILE=f;LASTERR="";const key=MODE==="ai"&&$("aikey").value.trim();if(key){const ok=await ocr(true);if(ok)return}fs("解析中…");try{const doc=await openPdf(f),t=await extract(doc),w=qual(t);if(LASTERR)w.unshift("影像辨識失敗："+LASTERR+"。已改用 PDF 內含文字，可能缺字，請核對或直接貼上履歷文字。");
 $("txt").value=t;fs(`已解析：${f.name}（${(f.size/1048576).toFixed(1)}MB，共 ${doc.numPages} 頁${doc.numPages>10?"，只讀前 10 頁":""}）`);qpanel(w,false);fold(true)}catch(e){fs("PDF 解析失敗，請改用影像辨識或貼上文字。");qpanel((LASTERR?["影像辨識失敗："+LASTERR]:[]).concat(["文字解析失敗"]),false)}}
 
-const PROV={gemini:{n:"Google Gemini",m:"gemini-2.5-flash",h:"金鑰在 Google AI Studio（aistudio.google.com）申請，個人帳號有免費額度；免費額度的資料可能被 Google 用來改進產品，請留意個資。"},openai:{n:"OpenAI",m:"gpt-4o-mini",h:"金鑰在 platform.openai.com 申請，需有付費餘額。"}};
+const PROV={gemini:{n:"Google Gemini",m:"gemini-2.5-flash",h:"金鑰在 Google AI Studio（aistudio.google.com）申請，個人帳號有免費額度；免費額度的資料可能被 Google 用來改進產品，請留意個資。"},openai:{n:"OpenAI",m:"gpt-4o-mini",h:"金鑰在 platform.openai.com 申請，沒有免費額度，需先儲值付費；ChatGPT Plus 訂閱不能當作 API 額度。"}};
 let LASTERR="",PV="gemini";const SS={get(k){try{return sessionStorage.getItem(k)||""}catch(e){return""}},set(k,v){try{v?sessionStorage.setItem(k,v):sessionStorage.removeItem(k)}catch(e){}}};
-function aiSet(){const p=PROV[PV];$("aihelp").textContent=p.h;$("aimodel").value=SS.get("m_"+PV)||p.m;$("aikey").value=SS.get("k_"+PV)}
+function aiSet(){const p=PROV[PV];$("gkg").style.display=PV==="gemini"?"":"none";$("gko").style.display=PV==="openai"?"":"none";$("aihelp").textContent=p.h;$("aimodel").value=SS.get("m_"+PV)||p.m;$("aikey").value=SS.get("k_"+PV)}
 function aiCfg(){const k=$("aikey").value.trim(),m=$("aimodel").value.trim()||PROV[PV].m;if($("aikeep").checked){SS.set("k_"+PV,k);SS.set("m_"+PV,m)}else{SS.set("k_"+PV,"")}return{k,m}}
 const b64=b=>new Promise((ok,no)=>{const r=new FileReader;r.onload=()=>ok(String(r.result).split(",")[1]);r.onerror=no;r.readAsDataURL(b)});
 const aiErr=(c,m)=>Object.assign(new Error(m||c),{code:c});
